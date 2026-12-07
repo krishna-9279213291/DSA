@@ -1,23 +1,20 @@
 class Solution {
 public:
-    vector<vector<int>> subsets(vector<int>& nums) {
-        vector<vector<int>> res;
-        vector<int> subset;
-
-        createSubset(nums, 0, res, subset);
-        return res;        
+vector <vector<int>> result ;
+void solve (int i , vector<int>nums , vector<int> temp ){
+    if ( i >= nums.size()) {
+        result.push_back(temp);
+        return ; 
     }
+    temp.push_back(nums[i]);
+    solve(i+1 , nums , temp);
 
-    void createSubset(vector<int>& nums, int index, vector<vector<int>>& res, vector<int>& subset) {
-        if (index == nums.size()) {
-            res.push_back(subset);
-            return;
-        }
-
-        subset.push_back(nums[index]);
-        createSubset(nums, index + 1, res, subset);
-
-        subset.pop_back();
-        createSubset(nums, index + 1, res, subset);
-    }    
+    temp.pop_back();
+    solve(i + 1 , nums , temp);
+}
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector <int>temp; // for store subset
+        solve(0 , nums , temp);
+        return result ; 
+    }
 };
