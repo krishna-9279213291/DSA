@@ -1,23 +1,18 @@
 class Solution {
 public:
-    const long long MOD = 1e9 + 7;
-
-    long long modExp(long long base, long long exp, long long mod) {
-        long long result = 1;
-        base %= mod;
-        while (exp > 0) {
-            if (exp & 1) result = (result * base) % mod;
-            base = (base * base) % mod;
-            exp >>= 1;
+const int M = 1e9+7;
+int findPower(long long a , long long b ){
+    if (b == 0 ) {
+        return 1;
         }
-        return result;
+    long long half = findPower(a , b/2);
+    long long result = (half * half ) % M;
+    if (b % 2 == 1) {
+        result  = (result * a ) % M;
     }
-
+    return result ;
+    }
     int countGoodNumbers(long long n) {
-        long long evens = (n + 1) / 2;
-        long long odds = n / 2;
-        long long evenPart = modExp(5, evens, MOD);
-        long long oddPart = modExp(4, odds, MOD);
-        return (evenPart * oddPart) % MOD;
+        return (long long )findPower(5 , (n + 1) / 2) * (long long ) findPower(4 , n/2) % M;
     }
 };
